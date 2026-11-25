@@ -1,177 +1,166 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Binary, ScanFace, ExternalLink, Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Binary, ScanFace, ExternalLink, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { Button } from '../ui/Button';
+import { ScrollReveal, SpotlightSurface } from '../ui/MotionPrimitives';
 
 export const DataAnalytics = () => {
   const { t } = useLanguage();
 
+  const faceTrackerPoints = Array.isArray(t('analytics.faceTrackerPoints'))
+    ? t('analytics.faceTrackerPoints')
+    : [];
+  const dataMiningPoints = Array.isArray(t('analytics.dataMiningPoints'))
+    ? t('analytics.dataMiningPoints')
+    : [];
+
   return (
-    <section id="analytics" className="py-24 relative overflow-hidden bg-slate-50/50 dark:bg-transparent">
+    <section id="analytics" className="py-16 sm:py-22 lg:py-26">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60 mb-3">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{t('analytics.badgeExploring')}</span>
+        <ScrollReveal preset="rise">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-mono font-semibold text-blue-700 dark:text-blue-400 mb-2">
+                {t('analytics.badge')}
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+                {t('analytics.title')}
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                {t('analytics.subtitle')}
+              </p>
+            </div>
+
+            <div className="max-w-md p-3.5 rounded-2xl arch-surface flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 text-blue-700 dark:text-blue-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                {t('analytics.disclaimer')}
+              </p>
+            </div>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-            {t('analytics.title')}
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-            {t('analytics.subtitle')}
-          </p>
-        </div>
+        </ScrollReveal>
 
-        {/* Transparent Honesty Banner */}
-        <div className="max-w-4xl mx-auto mb-12 p-4.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/40 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 leading-relaxed">
-            {t('analytics.disclaimer')}
-          </p>
-        </div>
-
-        {/* Showcase Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          
-          {/* 1. Computer Vision Face Tracker */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="p-8 rounded-3xl bg-white dark:bg-[#0c101d] border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-xs">
-                  <ScanFace className="w-6 h-6" />
-                </div>
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
-                  Jupyter Notebook + Django
-                </span>
-              </div>
-
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                {t('analytics.faceTrackerTitle')}
-              </h3>
-
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                {t('analytics.faceTrackerDesc')}
-              </p>
-
-              {/* Verified Technical Steps */}
-              <div className="space-y-2.5 mb-6 text-xs text-slate-600 dark:text-slate-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Normalisasi data citra float32 (X / 255.0) dan one-hot encoding</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Pipeline ImageDataGenerator (rotasi 20°, zoom, horizontal flip)</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Integrasi dashboard status Django web controller</span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {['Python', 'OpenCV', 'ImageDataGenerator', 'Django', 'Jupyter'].map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              href="https://github.com/ipankexe/ML-A11202214681-UAS"
-              target="_blank"
-              icon={ExternalLink}
-              iconPosition="right"
-              className="w-full justify-between"
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ScrollReveal preset="slideLeft">
+            <SpotlightSurface
+              as="article"
+              className="h-full p-6 sm:p-7 rounded-2xl arch-surface flex flex-col justify-between gap-6"
             >
-              <span>{t('analytics.viewNotebookRepo')}</span>
-            </Button>
-          </motion.div>
-
-          {/* 2. Data Mining & Preprocessing EDA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="p-8 rounded-3xl bg-white dark:bg-[#0c101d] border border-slate-200/80 dark:border-slate-800/80 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-3 mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-xs">
-                  <Binary className="w-6 h-6" />
-                </div>
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
-                  Pandas & EDA
-                </span>
-              </div>
-
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                {t('analytics.dataMiningTitle')}
-              </h3>
-
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
-                {t('analytics.dataMiningDesc')}
-              </p>
-
-              {/* Verified Technical Steps */}
-              <div className="space-y-2.5 mb-6 text-xs text-slate-600 dark:text-slate-400">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Audit missing values dan deduplikasi baris tabular</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Pemeriksaan statistik deskriptif dan visualisasi sebaran data</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Implementasi alur preparasi data terstandar di Jupyter Notebook</span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-2 mb-6">
-                {['Python', 'Pandas', 'NumPy', 'Matplotlib', 'EDA', 'Data Mining'].map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60"
-                  >
-                    {t}
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#0B111D] border border-slate-200 dark:border-slate-700 flex items-center justify-center text-blue-700 dark:text-blue-400">
+                    <ScanFace className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold">
+                    Jupyter Notebook + Django
                   </span>
-                ))}
+                </div>
+
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                  {t('analytics.faceTrackerTitle')}
+                </h3>
+
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5">
+                  {t('analytics.faceTrackerDesc')}
+                </p>
+
+                <ul className="space-y-2 mb-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  {faceTrackerPoints.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {['Python', 'OpenCV', 'ImageDataGenerator', 'Django', 'Jupyter'].map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <Button
-              variant="outline"
-              size="sm"
-              href="https://github.com/ipankexe/DataMining24"
-              target="_blank"
-              icon={ExternalLink}
-              iconPosition="right"
-              className="w-full justify-between"
+              <div className="relative z-10">
+                <Button
+                  variant="outline"
+                  size="md"
+                  href="https://github.com/ipankexe/ML-A11202214681-UAS"
+                  target="_blank"
+                  icon={ExternalLink}
+                  iconPosition="right"
+                  className="w-full justify-between"
+                >
+                  <span>{t('analytics.viewNotebookRepo')}</span>
+                </Button>
+              </div>
+            </SpotlightSurface>
+          </ScrollReveal>
+
+          <ScrollReveal preset="slideRight" delay={0.08}>
+            <SpotlightSurface
+              as="article"
+              className="h-full p-6 sm:p-7 rounded-2xl arch-surface flex flex-col justify-between gap-6"
             >
-              <span>{t('analytics.viewNotebookRepo')}</span>
-            </Button>
-          </motion.div>
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-[#0B111D] border border-slate-200 dark:border-slate-700 flex items-center justify-center text-blue-700 dark:text-blue-400">
+                    <Binary className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <span className="text-xs font-mono text-slate-600 dark:text-slate-400 font-semibold">
+                    Pandas & EDA
+                  </span>
+                </div>
 
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                  {t('analytics.dataMiningTitle')}
+                </h3>
+
+                <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-5">
+                  {t('analytics.dataMiningDesc')}
+                </p>
+
+                <ul className="space-y-2 mb-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  {dataMiningPoints.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {['Python', 'Pandas', 'NumPy', 'Matplotlib', 'EDA', 'Data Mining'].map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative z-10">
+                <Button
+                  variant="outline"
+                  size="md"
+                  href="https://github.com/ipankexe/DataMining24"
+                  target="_blank"
+                  icon={ExternalLink}
+                  iconPosition="right"
+                  className="w-full justify-between"
+                >
+                  <span>{t('analytics.viewNotebookRepo')}</span>
+                </Button>
+              </div>
+            </SpotlightSurface>
+          </ScrollReveal>
         </div>
-
       </div>
     </section>
   );

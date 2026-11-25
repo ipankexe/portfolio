@@ -6,14 +6,54 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
+    --canvas-bg: #EDF2F8;
+    --surface-primary: #FFFFFF;
+    --surface-tinted: #F5F8FD;
+    --surface-border: rgba(15, 23, 42, 0.14);
+    --surface-specular: rgba(255, 255, 255, 0.92);
+    --island-bg: rgba(255, 255, 255, 0.72);
+    --island-border: rgba(255, 255, 255, 0.85);
+    --island-ring: rgba(15, 23, 42, 0.12);
+    --island-shadow: 0 12px 34px -10px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+  }
+
+  .dark {
+    --canvas-bg: #070B12;
+    --surface-primary: #0F1624;
+    --surface-tinted: #0B111D;
+    --surface-border: rgba(148, 163, 184, 0.2);
+    --surface-specular: rgba(255, 255, 255, 0.12);
+    --island-bg: rgba(13, 19, 32, 0.72);
+    --island-border: rgba(255, 255, 255, 0.16);
+    --island-ring: rgba(148, 163, 184, 0.2);
+    --island-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: var(--canvas-bg);
   }
 
-  /* Custom scrollbar */
+  /* Restore pointer affordance cleared by CSS preflight on native and custom controls. */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not([aria-disabled='true']),
+  [role='switch']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -24,78 +64,123 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.3);
+    background: rgba(100, 116, 139, 0.35);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.5);
-  }
-
-  .dark ::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.18);
-  }
-
-  .dark ::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.35);
+    background: rgba(100, 116, 139, 0.55);
   }
 }
 
-/* Glassmorphism & Card elevation utilities */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+/* Liquid Glass Layer 1: Dynamic Island floating shell (R-10 focused glass layer). */
+.liquid-glass-island {
+  background: var(--island-bg);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid var(--island-border);
+  box-shadow: var(--island-shadow);
+  outline: 1px solid var(--island-ring);
+  outline-offset: -1px;
 }
 
-.dark .glass-panel {
-  background: rgba(13, 18, 31, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Liquid Glass Layer 2: Floating modal and specular overlay caption bar. */
+.liquid-glass-overlay {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(175%);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 20px 50px -14px rgba(15, 23, 42, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.glow-card {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.dark .liquid-glass-overlay {
+  background: rgba(15, 22, 36, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 60px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-.glow-card:hover {
-  box-shadow: 0 12px 30px -10px rgba(59, 130, 246, 0.2);
+/* Layered architectural porcelain/obsidian cards without heavy blur stacking. */
+.arch-surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 250, 255, 0.94) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 26px -16px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.dark .glow-card:hover {
-  box-shadow: 0 12px 35px -10px rgba(59, 130, 246, 0.25);
+.dark .arch-surface {
+  background: linear-gradient(180deg, rgba(18, 26, 42, 0.96) 0%, rgba(13, 19, 32, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 30px -18px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Background animated grid and dot pattern */
-.bg-grid-pattern {
-  background-size: 36px 36px;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+.arch-section-band {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(242, 247, 253, 0.78) 100%);
+  border-top: 1px solid rgba(15, 23, 42, 0.09);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09);
 }
 
-.dark .bg-grid-pattern {
-  background-size: 36px 36px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+.dark .arch-section-band {
+  background: linear-gradient(180deg, rgba(12, 18, 30, 0.78) 0%, rgba(9, 14, 24, 0.85) 100%);
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
 }
 
-.bg-dot-pattern {
-  background-size: 24px 24px;
-  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+/* Pointer-tracking subtle specular catch on interactive surfaces. */
+.spotlight-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(37, 99, 235, 0.09),
+    transparent 62%
+  );
+  z-index: 0;
 }
 
-.dark .bg-dot-pattern {
-  background-size: 24px 24px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+.dark .spotlight-surface::before {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgba(96, 165, 250, 0.12),
+    transparent 62%
+  );
 }
 
-/* ==========================================================================
-   Print & PDF Export Styles
-   ========================================================================== */
+.spotlight-surface[data-spot-active='true']::before {
+  opacity: 1;
+}
 
-/* Hidden on screen by default */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .spotlight-surface::before {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @media screen {
   .print-only {
     display: none !important;
@@ -103,13 +188,12 @@
 }
 
 @media print {
-  /* Set A4 page dimensions and safe margins */
   @page {
     size: A4 portrait;
     margin: 12mm 14mm 14mm 14mm;
   }
 
-  /* Universal reset to prevent animation freezes or hidden items */
+  /* Override motion inline opacity/transform so unscrolled sections print visibly. */
   *,
   *::before,
   *::after {
@@ -123,7 +207,6 @@
     backdrop-filter: none !important;
   }
 
-  /* Root body print styling */
   html,
   body {
     background: #ffffff !important;
@@ -134,41 +217,42 @@
     print-color-adjust: exact !important;
   }
 
-  /* Hide navigation, drawers, interactive buttons & decorative backgrounds */
   header,
   nav,
   .no-print,
   button:not(.print-preserve),
   input,
   textarea,
-  [role="tablist"],
-  .bg-grid-pattern,
-  .bg-dot-pattern,
-  [class*="blur-"],
-  [class*="pointer-events-none"] {
+  [role='tablist'] {
     display: none !important;
   }
 
-  /* Show print-only elements */
   .print-only {
     display: block !important;
   }
 
-  /* Section spacing for continuous printable flow */
   section {
     padding-top: 1rem !important;
     padding-bottom: 1rem !important;
     break-inside: auto !important;
   }
 
-  /* Prevent headings from being left alone at the bottom of pages */
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     break-after: avoid !important;
     page-break-after: avoid !important;
     color: #0f172a !important;
   }
 
-  p, span, li, label, div {
+  p,
+  span,
+  li,
+  label,
+  div {
     color: #1e293b !important;
   }
 
@@ -185,21 +269,16 @@
     color: #475569 !important;
   }
 
-  /* Accent highlights for formal presentation */
   .text-blue-600,
   .dark\:text-blue-400,
-  .text-indigo-600,
-  .dark\:text-indigo-400,
-  .text-emerald-600,
+  .text-emerald-700,
   .dark\:text-emerald-400 {
-    color: #2563eb !important;
+    color: #1d4ed8 !important;
     font-weight: 600 !important;
   }
 
-  /* Card and panel styling in print */
-  .rounded-2xl,
-  .rounded-3xl,
-  .glass-panel {
+  .rounded-xl,
+  .rounded-2xl {
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
     break-inside: avoid !important;
@@ -207,31 +286,19 @@
     margin-bottom: 0.75rem !important;
   }
 
-  /* Badges & tech chips */
-  .rounded-lg,
-  .rounded-xl,
-  .rounded-full {
-    border-color: #cbd5e1 !important;
-    background: #f8fafc !important;
-  }
-
-  /* Keep links clear and readable */
   a {
     color: #1d4ed8 !important;
     text-decoration: none !important;
   }
 
-  /* Hero photo frame sizing in print */
   #hero img {
-    max-height: 280px !important;
+    max-height: 260px !important;
     object-fit: cover !important;
-    border-radius: 1rem !important;
+    border-radius: 0.75rem !important;
   }
 
-  /* Prevent awkward page cuts in project cards and timeline items */
   article,
-  .group,
-  .relative.group {
+  .group {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp, MessageCircle } from 'lucide-react';
 import { Github, Linkedin, Instagram } from '../ui/BrandIcons';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -8,9 +9,19 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export const Footer = () => {
   const { t } = useLanguage();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLinkClick = (sectionId) => {
+    if (pathname !== '/') {
+      navigate(`/#${sectionId}`);
+      return;
+    }
+    scrollToSection(sectionId);
   };
 
   const navLinks = [
@@ -24,85 +35,86 @@ export const Footer = () => {
   ];
 
   return (
-    <footer className="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/50 dark:bg-[#07090e]/80 backdrop-blur-md pt-14 pb-10 transition-colors">
+    <footer className="relative z-10 border-t border-slate-300/70 dark:border-slate-800 bg-white/85 dark:bg-[#070B12]/95 pt-12 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-slate-200/60 dark:border-slate-800/60">
-          {/* Left Brand & Identity */}
-          <div className="space-y-2 max-w-md">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-sm tracking-tighter">
-                IS
-              </div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-200 dark:border-slate-800">
+          <div className="space-y-1.5 max-w-md">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/closeup.jpeg"
+                alt=""
+                width="32"
+                height="32"
+                loading="lazy"
+                className="w-8 h-8 rounded-full object-cover object-[center_42%] border border-slate-300 dark:border-slate-700"
+              />
+              <p className="text-sm font-bold text-slate-900 dark:text-white">
                 Muhammad Irfan Setiawan, S.Kom.
-              </h3>
+              </p>
             </div>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Software Engineer & Web Developer • Dian Nuswantoro University (UDINUS) Alumni.
+              Software Engineer & Web Developer • Universitas Dian Nuswantoro (UDINUS)
             </p>
           </div>
 
-          {/* Social Links */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <a
               href="https://github.com/ipankexe"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-[#0F1624] border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-blue-600 dark:hover:border-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <Github className="w-4.5 h-4.5" />
+              <Github className="w-4.5 h-4.5" aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/in/irfanswettiawan"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-[#0F1624] border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 hover:border-blue-600 dark:hover:border-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <Linkedin className="w-4.5 h-4.5" />
+              <Linkedin className="w-4.5 h-4.5" aria-hidden="true" />
             </a>
             <a
               href="https://wa.me/6285799479834"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp Contact"
-              className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-[#0F1624] border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 hover:border-emerald-600 dark:hover:border-emerald-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <MessageCircle className="w-4.5 h-4.5" />
+              <MessageCircle className="w-4.5 h-4.5" aria-hidden="true" />
             </a>
             <a
               href="https://instagram.com/irfaanstwn"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram Profile"
-              className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-pink-600 dark:hover:text-pink-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-[#0F1624] border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:border-blue-600 dark:hover:border-blue-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <Instagram className="w-4.5 h-4.5" />
+              <Instagram className="w-4.5 h-4.5" aria-hidden="true" />
             </a>
 
-            {/* Back to top button */}
             <button
               type="button"
               onClick={scrollToTop}
               aria-label={t('footer.backToTop')}
               title={t('footer.backToTop')}
-              className="w-10 h-10 ml-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-600/20 transition-all cursor-pointer hover:-translate-y-0.5 no-print"
+              className="w-11 h-11 ml-1 rounded-xl bg-blue-600 hover:bg-blue-700 text-white border border-blue-700 dark:border-blue-500 flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 no-print"
             >
-              <ArrowUp className="w-4.5 h-4.5" />
+              <ArrowUp className="w-4.5 h-4.5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        {/* Quick section links and copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-500">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 no-print">
+        <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 no-print">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 type="button"
-                onClick={() => scrollToSection(link.id)}
-                className="hover:text-slate-900 dark:hover:text-slate-300 transition-colors cursor-pointer"
+                onClick={() => handleLinkClick(link.id)}
+                className="min-h-[36px] px-1 hover:text-slate-950 dark:hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
               >
                 {link.label}
               </button>
@@ -114,9 +126,8 @@ export const Footer = () => {
           </p>
         </div>
 
-        {/* Print-only verification footnote */}
-        <div className="print-only mt-4 pt-3 border-t border-slate-200 text-center text-[10px] text-slate-500">
-          Dokumen Portofolio Resmi • Muhammad Irfan Setiawan, S.Kom. • Email: irfaanmuh27@gmail.com • HP/WA: +62 857-9947-9834
+        <div className="print-only mt-4 pt-3 border-t border-slate-200 text-center text-[10px] text-slate-600">
+          Portofolio Muhammad Irfan Setiawan, S.Kom. • Email: irfaanmuh27@gmail.com • WhatsApp: +62 857-9947-9834
         </div>
       </div>
     </footer>

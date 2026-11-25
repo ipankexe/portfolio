@@ -1,15 +1,179 @@
 export const projects = [
   {
+    id: 'alir-money-tracker',
+    slug: 'alir-money-tracker',
+    title: 'Alir: Personal Finance & Cashflow Tracker',
+    category: 'web',
+    categories: ['web', 'data'],
+    featured: true,
+    tag: 'Live Demo • Next.js 15 & TypeScript',
+    githubUrl: 'https://github.com/ipankexe/alir-money-tracker',
+    liveDemoUrl: 'https://alirmoneytracker.vercel.app',
+    repoStatus: 'Active Public Repository',
+    screenshots: [
+      {
+        src: '/projects/alirmoneytracker/dashboard-desktop.png',
+        label: { id: 'Dashboard Arus Kas', en: 'Cashflow Dashboard' },
+      },
+      {
+        src: '/projects/alirmoneytracker/analytics.png',
+        label: { id: 'Analitik 6 Bulan', en: '6-Month Analytics' },
+      },
+      {
+        src: '/projects/alirmoneytracker/budgets.png',
+        label: { id: 'Anggaran Bulanan', en: 'Monthly Budgets' },
+      },
+      {
+        src: '/projects/alirmoneytracker/transactions.png',
+        label: { id: 'Riwayat Transaksi', en: 'Transaction Ledger' },
+      },
+      {
+        src: '/projects/alirmoneytracker/wallets.png',
+        label: { id: 'Manajemen Dompet', en: 'Wallet Management' },
+      },
+      {
+        src: '/projects/alirmoneytracker/dashboard-mobile.png',
+        label: { id: 'Tampilan Mobile', en: 'Mobile View' },
+        isPortrait: true,
+      },
+    ],
+    techStack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind CSS v4', 'Recharts', 'Zod', 'Vitest'],
+    stats: [
+      { label: 'Architecture', value: 'Local-First Repository' },
+      { label: 'Precision', value: 'Integer IDR Engine' },
+      { label: 'Deployment', value: 'Live on Vercel' },
+    ],
+    summary: {
+      id: 'Aplikasi pelacak keuangan pribadi dan arus kas berbasis Next.js 15 dan TypeScript dengan arsitektur Local-First, kalkulasi Rupiah presisi integer, analitik Recharts 6 bulan, dan ekspor CSV aman untuk Excel.',
+      en: 'Personal finance and cashflow web app built with Next.js 15 and TypeScript featuring a Local-First repository pattern, integer IDR calculation engine, 6-month Recharts analytics, and formula-safe CSV export.',
+    },
+    caseStudy: {
+      overview: {
+        id: 'Alir membantu pengguna mencatat pengeluaran, pemasukan, transfer antar dompet, dan batas anggaran bulanan dalam Rupiah (IDR). Aplikasi langsung dapat dicoba tanpa login menggunakan dataset demo 3 bulan dan penyimpanan browser lokal.',
+        en: 'Alir helps users record expenses, income, inter-wallet transfers, and monthly budgets in Indonesian Rupiah (IDR). It opens directly with a 3-month demo dataset stored locally in the browser with no login barrier.',
+      },
+      background: {
+        id: 'Banyak pencatat keuangan menuntut pendaftaran akun sebelum pengguna bisa mencoba alurnya, dan sering salah menghitung transfer antar dompet sebagai pengeluaran sehingga merusak laporan arus kas bulanan.',
+        en: 'Many finance apps require account creation before users can test the workflow, and often misclassify inter-wallet transfers as expenses, skewing monthly cashflow totals.',
+      },
+      problemStatement: {
+        id: 'Bagaimana membangun pencatat arus kas yang cepat dipakai (< 5 detik per transaksi), menjaga akurasi perhitungan Rupiah tanpa galat floating-point, dan memisahkan transfer dompet dari total pengeluaran serta anggaran?',
+        en: 'How to build a fast cashflow tracker (under 5 seconds per entry) that prevents floating-point rounding errors in IDR and isolates wallet transfers from expenses and budgets?',
+      },
+      goals: {
+        id: [
+          'Menyediakan pencatatan transaksi cepat (Pengeluaran, Pemasukan, Transfer) dengan preset nominal dan validasi skema Zod.',
+          'Menjalankan seluruh logika finansial pada pure functions berbasis integer Rupiah bebas NaN dan Infinity.',
+          'Memisahkan akses penyimpanan di balik FinanceRepository interface agar siap dimigrasi dari LocalStorage ke Supabase atau PostgreSQL.',
+          'Menyediakan ekspor CSV dengan UTF-8 BOM dan proteksi formula injection, serta backup/restore JSON penuh.',
+        ],
+        en: [
+          'Enable quick transaction entry (Expense, Income, Transfer) with preset amounts and strict Zod schema validation.',
+          'Isolate all financial calculations into pure integer-IDR functions free of floating-point drift, NaN, and Infinity.',
+          'Abstract persistence behind a FinanceRepository interface so LocalStorage can be swapped for Supabase or PostgreSQL.',
+          'Provide UTF-8 BOM CSV export with formula-injection protection alongside full JSON backup and restore.',
+        ],
+      },
+      myRole: {
+        id: 'Fullstack Frontend Engineer (Perancangan arsitektur Local-First Repository, pure financial engine TypeScript, visualisasi Recharts, validasi Zod, unit test Vitest, dan deployment Vercel).',
+        en: 'Frontend Engineer (Local-First Repository architecture, TypeScript pure financial engine, Recharts visualizations, Zod validation, Vitest unit testing, and Vercel deployment).',
+      },
+      architecture: {
+        id: 'Next.js 15 App Router dengan React 19 dan TypeScript strict mode. Seluruh perhitungan arus kas berada di src/lib/finance-engine.ts sebagai pure functions, sementara persistensi memakai pola Repository (LocalStorageFinanceRepository) yang terpisah dari UI.',
+        en: 'Next.js 15 App Router with React 19 and strict TypeScript. All cashflow math lives in pure functions under src/lib/finance-engine.ts, decoupled from storage through a FinanceRepository adapter backed by LocalStorage.',
+      },
+      keyFeatures: {
+        id: [
+          'Dashboard arus kas bulanan: Total Kekayaan Bersih, Arus Kas Bersih, Saving Rate (%), dan delta pengeluaran Month-over-Month.',
+          'Modal Catat Transaksi cepat dengan preset nominal (+10rb sampai +100rb) dan validasi Zod.',
+          'Riwayat transaksi dengan pencarian, filter multi-kriteria, dan ekspor CSV UTF-8 BOM anti formula injection.',
+          'Analitik 6 bulan Recharts: tren Pemasukan vs Pengeluaran, pengeluaran harian, serta perbandingan Hari Kerja vs Akhir Pekan.',
+          'Anggaran bulanan dengan guardrail status otomatis (Aman < 80%, Hati-hati 80-99%, Melebihi Batas >= 100%).',
+          'Manajemen dompet digital, transfer antar dompet tanpa mengubah net worth, backup JSON, serta mode terang dan gelap.',
+        ],
+        en: [
+          'Monthly cashflow dashboard: Net Worth, Net Cashflow, Saving Rate (%), and Month-over-Month expense delta.',
+          'Quick transaction modal with preset IDR increments (+10k to +100k) and Zod validation.',
+          'Transaction history with search, multi-criteria filtering, and formula-safe UTF-8 BOM CSV export.',
+          '6-month Recharts analytics: Income vs Expense trend, daily spend chart, and Weekday vs Weekend comparison.',
+          'Monthly budgets with automatic guardrail thresholds (Safe < 80%, Caution 80-99%, Exceeded >= 100%).',
+          'Digital wallet management, net-worth-neutral transfers, JSON backup/restore, and persisted light/dark themes.',
+        ],
+      },
+      challengesAndSolutions: {
+        id: [
+          {
+            challenge: 'Mencegah transaksi transfer antar dompet ikut terhitung sebagai pemasukan, pengeluaran, atau pemakaian anggaran.',
+            solution: 'Memisahkan tipe transfer secara eksplisit di dalam pure financial engine sehingga hanya mengubah saldo masing-masing dompet tanpa mempengaruhi total arus kas maupun anggaran.',
+          },
+          {
+            challenge: 'Menjaga file ekspor CSV tetap rapi di Excel dan aman dari karakter pemicu rumus (=, +, -, @).',
+            solution: 'Menambahkan UTF-8 BOM, escaping standar untuk koma/kutip/baris baru, serta sanitasi prefix formula injection pada utilitas csv-export.ts yang diuji dengan Vitest.',
+          },
+        ],
+        en: [
+          {
+            challenge: 'Preventing inter-wallet transfers from inflating income, expenses, or category budget usage.',
+            solution: 'Modeled transfers separately inside the pure financial engine so balances move between wallets without altering net worth or budget totals.',
+          },
+          {
+            challenge: 'Ensuring exported CSV files open cleanly in Excel and remain safe against spreadsheet formula injection (=, +, -, @).',
+            solution: 'Added UTF-8 BOM headers, RFC-compliant quoting/escaping, and formula prefix sanitization covered by Vitest unit tests.',
+          },
+        ],
+      },
+    },
+  },
+  {
     id: 'pos-kulu-asri',
     slug: 'pos-kulu-asri',
-    title: 'POS Kulu Asri — Resto Management & QR Self-Order System',
+    title: 'POS Kulu Asri: Resto Management & QR Self-Order System',
     category: 'web',
     categories: ['web', 'backend'],
     featured: true,
-    tag: 'Production Ready • Featured',
+    tag: 'Production Ready • Laravel 12',
     githubUrl: 'https://github.com/ipankexe/pos-kulu-asri',
-    liveDemoUrl: null, // Verified: Local production setup documented in README
+    liveDemoUrl: null,
     repoStatus: 'Active Public Repository',
+    screenshots: [
+      {
+        src: '/projects/poskuluasri/06-pos-kasir-terminal.png',
+        label: { id: 'Terminal Kasir POS', en: 'POS Cashier Terminal' },
+      },
+      {
+        src: '/projects/poskuluasri/02-admin-dashboard-top.png',
+        label: { id: 'Dashboard Admin', en: 'Admin Dashboard' },
+      },
+      {
+        src: '/projects/poskuluasri/02b-admin-dashboard-analytics.png',
+        label: { id: 'Analitik Penjualan', en: 'Sales Analytics' },
+      },
+      {
+        src: '/projects/poskuluasri/03-admin-products.png',
+        label: { id: 'Manajemen Produk', en: 'Product & Stock Control' },
+      },
+      {
+        src: '/projects/poskuluasri/04-admin-tables-qr.png',
+        label: { id: 'Meja & QR Code', en: 'Table QR Codes' },
+      },
+      {
+        src: '/projects/poskuluasri/05-admin-reports.png',
+        label: { id: 'Laporan Keuangan', en: 'Financial Reports' },
+      },
+      {
+        src: '/projects/poskuluasri/07-pos-riwayat-transaksi.png',
+        label: { id: 'Riwayat Transaksi', en: 'Transaction History' },
+      },
+      {
+        src: '/projects/poskuluasri/08-customer-qr-self-order-mobile.png',
+        label: { id: 'QR Self-Order Mobile', en: 'Mobile QR Self-Order' },
+        isPortrait: true,
+      },
+      {
+        src: '/projects/poskuluasri/01-login.png',
+        label: { id: 'Halaman Login RBAC', en: 'RBAC Login' },
+      },
+    ],
     techStack: ['Laravel 12', 'PHP 8.2+', 'MySQL', 'Bootstrap 5.3', 'Chart.js', 'Blade', 'REST API'],
     stats: [
       { label: 'Architecture', value: 'Dual-Channel Order' },
@@ -102,13 +266,13 @@ export const projects = [
   {
     id: 'pos-bergegaz',
     slug: 'pos-bergegaz',
-    title: 'Bergegas Series POS — Lightweight & Mobile-First Coffee POS',
+    title: 'Bergegas Series POS: Lightweight & Mobile-First Coffee POS',
     category: 'backend',
     categories: ['web', 'backend'],
     featured: true,
     tag: 'Mobile-First PWA • 21 Tests Passed',
     githubUrl: 'https://github.com/ipankexe/pos-bergegaz',
-    liveDemoUrl: null, // Local production ready setup documented
+    liveDemoUrl: null,
     repoStatus: 'Active Public Repository',
     techStack: ['Laravel 12', 'MySQL 8', 'Tailwind CSS v4', 'Alpine.js', 'PWA', 'PHPUnit'],
     stats: [

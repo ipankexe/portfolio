@@ -7,8 +7,14 @@ export const skillsData = {
         {
           name: 'JavaScript (ES6+)',
           level: 'Advanced',
-          projects: ['webdamkar', 'portfolio', 'pos-kulu-asri'],
+          projects: ['webdamkar', 'pos-kulu-asri'],
           icon: 'Code2',
+        },
+        {
+          name: 'TypeScript',
+          level: 'Proficient (Strict Mode)',
+          projects: ['alir-money-tracker'],
+          icon: 'FileCode',
         },
         {
           name: 'PHP',
@@ -19,7 +25,7 @@ export const skillsData = {
         {
           name: 'Node.js',
           level: 'Advanced',
-          projects: ['webdamkar'],
+          projects: ['webdamkar', 'alir-money-tracker'],
           icon: 'Server',
         },
         {
@@ -37,7 +43,7 @@ export const skillsData = {
         {
           name: 'HTML5 & CSS3',
           level: 'Advanced',
-          projects: ['portfolio', 'pos-kulu-asri', 'webdamkar'],
+          projects: ['alir-money-tracker', 'pos-kulu-asri', 'webdamkar'],
           icon: 'Layout',
         },
       ],
@@ -47,28 +53,34 @@ export const skillsData = {
       title: { id: 'Frontend Development', en: 'Frontend Development' },
       items: [
         {
+          name: 'Next.js (App Router)',
+          level: 'Proficient (Next.js 15)',
+          projects: ['alir-money-tracker'],
+          icon: 'Layers',
+        },
+        {
           name: 'React.js',
           level: 'Proficient (React 19)',
-          projects: ['webdamkar', 'portfolio'],
+          projects: ['alir-money-tracker', 'webdamkar'],
           icon: 'Atom',
         },
         {
           name: 'Tailwind CSS',
           level: 'Advanced (v3 & v4)',
-          projects: ['pos-bergegaz', 'webdamkar', 'portfolio', 'ticketing_app'],
+          projects: ['alir-money-tracker', 'pos-bergegaz', 'webdamkar', 'ticketing_app'],
           icon: 'Palette',
+        },
+        {
+          name: 'Recharts & Chart.js',
+          level: 'Proficient',
+          projects: ['alir-money-tracker', 'pos-kulu-asri'],
+          icon: 'BarChart3',
         },
         {
           name: 'Bootstrap 5',
           level: 'Proficient',
           projects: ['pos-kulu-asri'],
           icon: 'Grid',
-        },
-        {
-          name: 'Framer Motion',
-          level: 'Proficient',
-          projects: ['webdamkar', 'portfolio'],
-          icon: 'Sparkles',
         },
         {
           name: 'Blade Templating',
@@ -139,8 +151,14 @@ export const skillsData = {
         {
           name: 'Git & GitHub',
           level: 'Advanced',
-          projects: ['pos-kulu-asri', 'pos-bergegaz', 'webdamkar', 'portfolio'],
+          projects: ['alir-money-tracker', 'pos-kulu-asri', 'pos-bergegaz', 'webdamkar'],
           icon: 'GitBranch',
+        },
+        {
+          name: 'Vitest & Zod Validation',
+          level: 'Proficient',
+          projects: ['alir-money-tracker'],
+          icon: 'CheckCircle2',
         },
         {
           name: 'PHPUnit Automated Testing',
@@ -151,7 +169,7 @@ export const skillsData = {
         {
           name: 'Vite',
           level: 'Proficient',
-          projects: ['portfolio', 'webdamkar', 'pos-kulu-asri'],
+          projects: ['webdamkar', 'pos-kulu-asri', 'ticketing_app'],
           icon: 'Zap',
         },
         {

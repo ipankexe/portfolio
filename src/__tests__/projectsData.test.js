@@ -11,6 +11,16 @@ describe('Projects Data Validation', () => {
     expect(uniqueSlugs.size).toBe(slugs.length);
   });
 
+  it('includes Alir Personal Finance & Cashflow Tracker synced from GitHub', () => {
+    const alir = projects.find((p) => p.id === 'alir-money-tracker');
+    expect(alir).toBeDefined();
+    expect(alir.githubUrl).toBe('https://github.com/ipankexe/alir-money-tracker');
+    expect(alir.liveDemoUrl).toBe('https://alirmoneytracker.vercel.app');
+    expect(alir.techStack).toContain('Next.js 15');
+    expect(alir.techStack).toContain('TypeScript');
+    expect(alir.techStack).toContain('Recharts');
+  });
+
   it('includes POS Kulu Asri with dual-channel order architecture', () => {
     const kulu = projects.find((p) => p.id === 'pos-kulu-asri');
     expect(kulu).toBeDefined();

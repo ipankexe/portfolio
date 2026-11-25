@@ -8,16 +8,31 @@ export const DownloadDropdown = ({ className = '' }) => {
   const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const triggerRef = useRef(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsOpen(false);
       }
     };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
 
   const handleDownloadPortfolio = () => {
     setIsOpen(false);
@@ -27,64 +42,67 @@ export const DownloadDropdown = ({ className = '' }) => {
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-md shadow-blue-600/20 hover:shadow-lg transition-all duration-200 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full text-xs font-semibold whitespace-nowrap bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white border border-blue-700 dark:border-blue-500 transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-[#070B12]"
         aria-expanded={isOpen}
-        aria-haspopup="true"
+        aria-haspopup="menu"
       >
-        <FileDown className="w-4 h-4 shrink-0" />
+        <FileDown className="w-4 h-4 shrink-0" aria-hidden="true" />
         <span>{t('nav.downloadDropdown')}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
+          className={`w-3.5 h-3.5 transition-transform duration-150 ${isOpen ? 'rotate-180' : ''}`}
+          aria-hidden="true"
         />
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.95 }}
+            role="menu"
+            initial={{ opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.95 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute right-0 mt-2 w-64 p-1.5 rounded-2xl bg-white/95 dark:bg-[#0c101d]/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden"
+            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+            className="absolute right-0 mt-2.5 w-64 p-1.5 rounded-2xl liquid-glass-island z-50"
           >
-            {/* Option 1: Official CV PDF */}
             <a
+              role="menuitem"
               href="/Muhammad-Irfan-Setiawan-CV.pdf"
               download="Muhammad-Irfan-Setiawan-CV.pdf"
               onClick={() => setIsOpen(false)}
-              className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors group"
+              className="flex items-start gap-3 p-2.5 min-h-[44px] rounded-xl hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200/60 dark:border-blue-800/60 flex items-center justify-center text-blue-600 dark:text-blue-400 shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                <FileText className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 flex items-center justify-center text-blue-700 dark:text-blue-400 shrink-0 mt-0.5">
+                <FileText className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0 text-left">
-                <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                <p className="text-xs font-bold text-slate-900 dark:text-white">
                   {t('nav.cvLabel')}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-tight mt-0.5">
                   {t('nav.cvSubtext')}
                 </p>
               </div>
             </a>
 
-            <div className="my-1 border-t border-slate-100 dark:border-slate-800/80" />
+            <div className="my-1 border-t border-slate-300/60 dark:border-slate-700/70" />
 
-            {/* Option 2: Full Portfolio PDF Export */}
             <button
+              role="menuitem"
               type="button"
               onClick={handleDownloadPortfolio}
-              className="w-full flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors group cursor-pointer text-left"
+              className="w-full flex items-start gap-3 p-2.5 min-h-[44px] rounded-xl hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <div className="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
-                <Printer className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200 shrink-0 mt-0.5">
+                <Printer className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0 text-left">
-                <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                <p className="text-xs font-bold text-slate-900 dark:text-white">
                   {t('nav.portfolioLabel')}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-tight mt-0.5">
                   {t('nav.portfolioSubtext')}
                 </p>
               </div>
@@ -95,4 +113,3 @@ export const DownloadDropdown = ({ className = '' }) => {
     </div>
   );
 };
-

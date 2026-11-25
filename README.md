@@ -1,4 +1,4 @@
-# Personal Portfolio Website — Muhammad Irfan Setiawan, S.Kom
+# Personal Portfolio Website: Muhammad Irfan Setiawan, S.Kom
 
 [![Live Demo on Vercel](https://img.shields.io/badge/Live_Demo-portfolioku--have--fun--irfun.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolioku-have-fun-irfun.vercel.app)
 
@@ -6,17 +6,19 @@
 ![Vite](https://img.shields.io/badge/Vite-8.3-646CFF?logo=vite&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![Framer Motion](https://img.shields.io/badge/Framer_Motion-14.1-EA4C89?logo=framer&logoColor=white)
-![Vitest](https://img.shields.io/badge/Tests-16%20Passed-22c55e?logo=vitest&logoColor=white)
+![Vitest](https://img.shields.io/badge/Tests-19%20Passed-22c55e?logo=vitest&logoColor=white)
 ![Oxlint](https://img.shields.io/badge/Linter-0%20Errors-10b981)
 ![Bilingual](https://img.shields.io/badge/Language-ID%20%7C%20EN-blue)
 
-> 🌐 **Live Website:** [https://portfolioku-have-fun-irfun.vercel.app](https://portfolioku-have-fun-irfun.vercel.app)
+> **Live Website:** [https://portfolioku-have-fun-irfun.vercel.app](https://portfolioku-have-fun-irfun.vercel.app)
 
-A modern, high-performance, and fully responsive personal portfolio website built for **Muhammad Irfan Setiawan, S.Kom** — an Informatics Engineering graduate from Universitas Dian Nuswantoro (UDINUS, IPK 3.22/4.00) focusing on Web Development, Backend Systems, and Database Management, with active explorations in Python, Data Analytics, and Machine Learning.
+A personal portfolio website built for **Muhammad Irfan Setiawan, S.Kom**, an Informatics Engineering graduate from Universitas Dian Nuswantoro (UDINUS, GPA 3.22/4.00) focusing on Web Development, Backend Systems, and Database Management, with active explorations in Python, Data Analytics, and Machine Learning.
 
 ---
 
-## 🌟 Key Highlights & Philosophy
+## Key Highlights
+
+- **Synced with Latest GitHub Projects:** Features [Alir: Personal Finance & Cashflow Tracker](https://alirmoneytracker.vercel.app) (Next.js 15, TypeScript, Recharts) alongside Laravel 12 POS systems, Diskominfo Semarang Web Damkar, and academic Python notebooks.
 
 - **100% Authentic & Grounded Data:** Strictly built upon verified materials (Official CV PDF and active GitHub repository `@ipankexe`). Zero fabricated metrics, fake user counts, or inflated titles.
 - **Native Print-to-PDF Portfolio Export:** Dedicated print stylesheets (`@media print`), auto-expanding filters, executive print header, and dual download actions (Official 1-page CV & complete multi-page portfolio PDF) with crisp vector text and active hyperlinks.

@@ -3,8 +3,8 @@ export const experiences = [
     id: 'capstone-pos',
     type: 'tech',
     role: {
-      id: 'Fullstack Web Developer — Capstone Project',
-      en: 'Fullstack Web Developer — Capstone Project',
+      id: 'Fullstack Web Developer (Capstone Project)',
+      en: 'Fullstack Web Developer (Capstone Project)',
     },
     organization: {
       id: 'Capstone Project (Self-employed / Academic)',
@@ -12,8 +12,8 @@ export const experiences = [
     },
     location: 'Semarang, Indonesia',
     period: {
-      id: 'April 2026 – Juni 2026',
-      en: 'April 2026 – June 2026',
+      id: 'April 2026 - Juni 2026',
+      en: 'April 2026 - June 2026',
     },
     badge: {
       id: 'Software Engineering',
@@ -45,8 +45,8 @@ export const experiences = [
     id: 'diskominfo-semarang',
     type: 'tech',
     role: {
-      id: 'Fullstack Web Developer — Internship',
-      en: 'Fullstack Web Developer — Internship',
+      id: 'Fullstack Web Developer (Internship)',
+      en: 'Fullstack Web Developer (Internship)',
     },
     organization: {
       id: 'Dinas Komunikasi dan Informatika (Diskominfo) Kota Semarang',
@@ -54,12 +54,23 @@ export const experiences = [
     },
     location: 'Semarang, Indonesia',
     period: {
-      id: 'Juni 2025 – September 2025',
-      en: 'June 2025 – September 2025',
+      id: 'Juni 2025 - September 2025',
+      en: 'June 2025 - September 2025',
     },
     badge: {
       id: 'Government Agency Internship',
       en: 'Government Agency Internship',
+    },
+    photo: {
+      src: '/fotokegiatanmagang.jpeg',
+      alt: {
+        id: 'Kegiatan magang tim mahasiswa UDINUS bersama pembimbing di Diskominfo Kota Semarang',
+        en: 'UDINUS internship team reviewing code with supervisor at Diskominfo Kota Semarang',
+      },
+      caption: {
+        id: 'Dokumentasi sesi review kode dan tanda tangan laporan magang di Diskominfo Kota Semarang',
+        en: 'Code review and internship sign-off session with supervisor at Diskominfo Kota Semarang',
+      },
     },
     summary: {
       id: 'Mengembangkan Sistem Informasi Dinas Pemadam Kebakaran Kota Semarang Berbasis Website menggunakan React.js, Express.js, dan MongoDB selama masa magang di Diskominfo Kota Semarang.',
@@ -73,7 +84,7 @@ export const experiences = [
         'Berkolaborasi aktif dengan tim pengembang menggunakan Git dan GitHub, berpartisipasi dalam analisis kebutuhan, implementasi kode, dan aktivitas deployment.',
       ],
       en: [
-        'Built responsive frontend user interfaces and integrated REST APIs to facilitate seamless data communication between client and server.',
+        'Built responsive frontend user interfaces and integrated REST APIs to handle reliable data communication between client and server.',
         'Implemented CRUD operations, document/image upload handling for public visit requests via Multer, and MongoDB database management with Mongoose.',
         'Conducted systematic debugging, component testing, and feature enhancements to boost application reliability and user experience.',
         'Collaborated with the engineering team using Git, actively participating in requirements analysis, implementation sprints, and deployment tasks.',
@@ -85,8 +96,8 @@ export const experiences = [
     id: 'dikala-kopi',
     type: 'transferable',
     role: {
-      id: 'Food & Beverage Operations — Professional Experience',
-      en: 'Food & Beverage Operations — Professional Experience',
+      id: 'Food & Beverage Operations (Professional Experience)',
+      en: 'Food & Beverage Operations (Professional Experience)',
     },
     organization: {
       id: 'Dikala Kopi Group',
@@ -122,8 +133,8 @@ export const experiences = [
           en: 'Teamwork & Collaboration',
         },
         desc: {
-          id: 'Menjaga sinkronisasi antar shift, pembagian tanggung jawab operasional yang dinamis, dan saling mendukung demi kelancaran target bersama — menjadi fondasi kuat untuk kolaborasi software development, sprint planning, dan code review.',
-          en: 'Coordinated handoffs across shifts, shared high-volume operational tasks, and supported unified team goals — forming a natural foundation for agile dev sprints and peer code reviews.',
+          id: 'Menjaga sinkronisasi antar shift, pembagian tanggung jawab operasional yang dinamis, dan saling mendukung demi kelancaran target bersama, menjadi fondasi kuat untuk kolaborasi software development, sprint planning, dan code review.',
+          en: 'Coordinated handoffs across shifts, shared high-volume operational tasks, and supported unified team goals, forming a practical foundation for agile dev sprints and peer code reviews.',
         },
       },
       {
