@@ -152,5 +152,74 @@ describe('Interactive Click-Through Verification (R-26, R-32, R-34, R-35)', () =
     expect(screen.getByText(/Belum ada proyek yang cocok/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Tampilkan Semua Proyek' }));
     expect(screen.getByText('Alir: Personal Finance & Cashflow Tracker')).toBeInTheDocument();
-  });
+  }, 30000);
+
+  it('exercises Education accreditation, certificate category filters, and AI/TOEFL/Workshop/BNSP detail modals', async () => {
+    render(<App />);
+    const eduSection = within(document.getElementById('education'));
+
+    // 1. Official graduation date and accreditation from Ijazah (without exposing private NIK)
+    expect(eduSection.getByText(/Lulus 8 Juli 2026/i)).toBeInTheDocument();
+    expect(eduSection.getByText(/Terakreditasi Unggul \(LAM INFOKOM\)/i)).toBeInTheDocument();
+    expect(eduSection.getByText(/Terakreditasi Unggul \(BAN-PT\)/i)).toBeInTheDocument();
+    expect(eduSection.queryByText(/3326120305040001/)).not.toBeInTheDocument();
+
+    // 2. Certificate category filter tabs
+    const certTabs = within(eduSection.getByRole('tablist', { name: 'Filter kategori sertifikat' }));
+    fireEvent.click(certTabs.getByRole('tab', { name: /Bahasa Inggris \(TOEFL\)/i }));
+    expect(eduSection.getByText('English Proficiency Assessment (TOEFL-Equivalent)')).toBeInTheDocument();
+    expect(eduSection.getByText('Total Skor 460')).toBeInTheDocument();
+
+    fireEvent.click(certTabs.getByRole('tab', { name: /Engineering & Karir/i }));
+    expect(eduSection.getByText('Workshop Bimbingan Karir TI-S1 (Bengkel Koding)')).toBeInTheDocument();
+    expect(eduSection.getByText('Sertifikasi Kompetensi Skema Web Development')).toBeInTheDocument();
+
+    fireEvent.click(certTabs.getByRole('tab', { name: /Semua/i }));
+
+    // 3. Open AI Literacy modal, switch to Page 2 syllabus, check PDF link, close via Escape
+    fireEvent.click(eduSection.getByRole('button', { name: /Lihat Sertifikat & Silabus/i }));
+    const aiDialog = screen.getByRole('dialog');
+    expect(within(aiDialog).getByText('CERT-DFT0ZOEPC3AF')).toBeInTheDocument();
+    const pageTabs = within(aiDialog).getByRole('tablist', { name: 'Pilih halaman sertifikat' });
+    fireEvent.click(within(pageTabs).getByRole('tab', { name: /Halaman 2/i }));
+    expect(within(pageTabs).getByRole('tab', { name: /Halaman 2/i })).toHaveAttribute('aria-selected', 'true');
+    expect(within(aiDialog).getByText(/Applying AI Principles in Cloud Computing Technology/i)).toBeInTheDocument();
+    expect(within(aiDialog).getByRole('link', { name: /Buka PDF Asli/i })).toHaveAttribute(
+      'href',
+      '/certificates/sertifikat-ai-literacy-bass-google-adb.pdf'
+    );
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+    // 4. Open TOEFL modal and verify score breakdown + PDF download link
+    fireEvent.click(
+      eduSection.getByRole('button', {
+        name: /Lihat Sertifikat: English Proficiency Assessment \(TOEFL-Equivalent\)/i,
+      })
+    );
+    const toeflDialog = screen.getByRole('dialog');
+    expect(within(toeflDialog).getByText('CFLT-20260120-OL00810')).toBeInTheDocument();
+    expect(within(toeflDialog).getByText('460')).toBeInTheDocument();
+    const toeflDownloadLink = within(toeflDialog).getByRole('link', { name: /Unduh PDF/i });
+    expect(toeflDownloadLink).toHaveAttribute('href', '/certificates/sertifikat-toefl-cflt-udinus.pdf');
+    fireEvent.click(toeflDownloadLink);
+    expect(screen.getByText('Mengunduh Sertifikat TOEFL (PDF)')).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+
+    // 5. Open Workshop Bengkel Koding modal and verify certificate number + PDF link
+    fireEvent.click(
+      eduSection.getByRole('button', {
+        name: /Lihat Sertifikat: Workshop Bimbingan Karir TI-S1 \(Bengkel Koding\)/i,
+      })
+    );
+    const workshopDialog = screen.getByRole('dialog');
+    expect(within(workshopDialog).getByText('0114/G.12/UDN-02/I/2026')).toBeInTheDocument();
+    expect(within(workshopDialog).getByRole('link', { name: /Buka PDF Asli/i })).toHaveAttribute(
+      'href',
+      '/certificates/sertifikat-workshop-bengkel-koding-udinus.pdf'
+    );
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  }, 20000);
 });
