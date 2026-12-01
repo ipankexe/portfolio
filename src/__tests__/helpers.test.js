@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { downloadPortfolioAsPdf, copyToClipboard, formatISODate } from '../utils/helpers';
+import { downloadPortfolioAsPdf, getPortfolioDeckPdf, copyToClipboard, formatISODate } from '../utils/helpers';
 
 describe('Helpers & PDF Utility', () => {
   beforeEach(() => {
@@ -39,6 +39,17 @@ describe('Helpers & PDF Utility', () => {
     vi.advanceTimersByTime(120);
 
     expect(document.title).toBe('Custom-Document');
+  });
+
+  it('returns language-specific 16:9 presentation PDF links', () => {
+    expect(getPortfolioDeckPdf('id')).toEqual({
+      href: '/Muhammad-Irfan-Setiawan-Portfolio-ID.pdf',
+      filename: 'Muhammad-Irfan-Setiawan-Portfolio-ID.pdf',
+    });
+    expect(getPortfolioDeckPdf('en')).toEqual({
+      href: '/Muhammad-Irfan-Setiawan-Portfolio-EN.pdf',
+      filename: 'Muhammad-Irfan-Setiawan-Portfolio-EN.pdf',
+    });
   });
 
   it('formats ISO dates correctly', () => {

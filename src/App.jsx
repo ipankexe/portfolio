@@ -8,6 +8,7 @@ import { MainLayout } from './layouts/MainLayout';
 import { Home } from './pages/Home';
 import { Projects } from './pages/Projects';
 import { ProjectDetail } from './pages/ProjectDetail';
+import { PortfolioDeck } from './pages/PortfolioDeck';
 import { NotFound } from './pages/NotFound';
 import { ScrollToTop } from './components/layout/ScrollToTop';
 
@@ -20,6 +21,7 @@ export default function App() {
             <BrowserRouter>
               <ScrollToTop />
               <Routes>
+                <Route path="/deck" element={<PortfolioDeck />} />
                 <Route path="/" element={<MainLayout />}>
                   <Route index element={<Home />} />
                   <Route path="projects" element={<Projects />} />

@@ -6,15 +6,16 @@ import {
   useTransform,
   useReducedMotion,
 } from 'framer-motion';
-import { MessageCircle, FileDown, Printer } from 'lucide-react';
+import { MessageCircle, FileDown, Presentation } from 'lucide-react';
 import { Github, Linkedin, Instagram } from '../ui/BrandIcons';
 import { useLanguage } from '../../hooks/useLanguage';
 import { Button } from '../ui/Button';
 import { TiltGlassFrame } from '../ui/MotionPrimitives';
-import { scrollToSection, downloadPortfolioAsPdf } from '../../utils/helpers';
+import { scrollToSection, getPortfolioDeckPdf } from '../../utils/helpers';
 
 export const Hero = () => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const deckPdf = getPortfolioDeckPdf(language);
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
@@ -153,8 +154,9 @@ export const Hero = () => {
               <Button
                 variant="ghost"
                 size="lg"
-                onClick={() => downloadPortfolioAsPdf('Muhammad-Irfan-Setiawan-Portofolio')}
-                icon={Printer}
+                href={deckPdf.href}
+                download={deckPdf.filename}
+                icon={Presentation}
                 className="w-full sm:w-auto"
               >
                 {t('hero.downloadPortfolio')}

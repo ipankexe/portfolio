@@ -1,18 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, FileDown, Printer, Check } from 'lucide-react';
+import { Menu, X, FileDown, Presentation, Check } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useIsland } from '../../hooks/useIsland';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { LanguageToggle } from '../ui/LanguageToggle';
 import { Button } from '../ui/Button';
 import { DownloadDropdown } from '../ui/DownloadDropdown';
-import { scrollToSection, downloadPortfolioAsPdf } from '../../utils/helpers';
+import { scrollToSection, getPortfolioDeckPdf } from '../../utils/helpers';
 
 export const Navbar = () => {
   const { language, t } = useLanguage();
   const { activity } = useIsland();
+  const deckPdf = getPortfolioDeckPdf(language);
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -304,11 +305,10 @@ export const Navbar = () => {
                   <Button
                     variant="outline"
                     size="md"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      downloadPortfolioAsPdf('Muhammad-Irfan-Setiawan-Portofolio');
-                    }}
-                    icon={Printer}
+                    href={deckPdf.href}
+                    download={deckPdf.filename}
+                    onClick={() => setMobileMenuOpen(false)}
+                    icon={Presentation}
                     className="w-full justify-center"
                   >
                     {t('nav.downloadPortfolio')}

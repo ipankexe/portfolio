@@ -6,19 +6,20 @@ import {
   Check,
   Send,
   FileDown,
-  Printer,
+  Presentation,
 } from 'lucide-react';
 import { Linkedin, Github, Instagram } from '../ui/BrandIcons';
 import confetti from 'canvas-confetti';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useIsland } from '../../hooks/useIsland';
-import { copyToClipboard, downloadPortfolioAsPdf } from '../../utils/helpers';
+import { copyToClipboard, getPortfolioDeckPdf } from '../../utils/helpers';
 import { Button } from '../ui/Button';
 import { ScrollReveal, SpotlightSurface } from '../ui/MotionPrimitives';
 
 export const Contact = () => {
   const { language, t } = useLanguage();
   const { notifyIsland } = useIsland();
+  const deckPdf = getPortfolioDeckPdf(language);
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [senderName, setSenderName] = useState('');
@@ -233,8 +234,16 @@ export const Contact = () => {
               <Button
                 variant="outline"
                 size="md"
-                onClick={() => downloadPortfolioAsPdf('Muhammad-Irfan-Setiawan-Portofolio')}
-                icon={Printer}
+                href={deckPdf.href}
+                download={deckPdf.filename}
+                onClick={() =>
+                  notifyIsland(
+                    language === 'id'
+                      ? 'Mengunduh Portofolio Presentasi (PDF)'
+                      : 'Downloading Portfolio Presentation (PDF)'
+                  )
+                }
+                icon={Presentation}
                 className="w-full"
               >
                 {t('contact.downloadPortfolioButton')}

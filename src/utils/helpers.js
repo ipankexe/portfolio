@@ -56,6 +56,21 @@ export function formatISODate(isoString, lang = 'id') {
 }
 
 /**
+ * Returns the static 16:9 presentation portfolio PDF path and download filename
+ * matching the user's active language ('id' or 'en').
+ */
+export function getPortfolioDeckPdf(language = 'id') {
+  const isEn = language === 'en';
+  const filename = isEn
+    ? 'Muhammad-Irfan-Setiawan-Portfolio-EN.pdf'
+    : 'Muhammad-Irfan-Setiawan-Portfolio-ID.pdf';
+  return {
+    href: `/${filename}`,
+    filename,
+  };
+}
+
+/**
  * Triggers the browser's native print-to-PDF flow with pre-configured
  * document title for clean file naming (e.g. Muhammad-Irfan-Setiawan-Portofolio.pdf).
  */

@@ -87,11 +87,13 @@ describe('Interactive Click-Through Verification (R-26, R-32, R-34, R-35)', () =
     fireEvent.click(themeBtn);
     expect(document.documentElement.classList.contains('dark')).toBe(initialDark);
 
-    // 4. Download PDF dropdown open + Escape close
+    // 4. Download PDF dropdown open + CV & Portfolio Presentation PDF links + Escape close
     const downloadTrigger = screen.getByRole('button', { name: /Unduh PDF/i });
     fireEvent.click(downloadTrigger);
     expect(screen.getByRole('menu')).toBeInTheDocument();
     expect(screen.getByRole('menuitem', { name: /Curriculum Vitae/i })).toHaveAttribute('href', '/Muhammad-Irfan-Setiawan-CV.pdf');
+    expect(screen.getByRole('menuitem', { name: /Portofolio Presentasi/i })).toHaveAttribute('href', '/Muhammad-Irfan-Setiawan-Portfolio-ID.pdf');
+    expect(screen.getByRole('menuitem', { name: /Lihat Mode Presentasi/i })).toHaveAttribute('href', '/deck?lang=id');
     fireEvent.keyDown(document, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument());
 
@@ -222,4 +224,42 @@ describe('Interactive Click-Through Verification (R-26, R-32, R-34, R-35)', () =
     fireEvent.keyDown(window, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   }, 20000);
+
+  it('exercises the interactive /deck presentation viewer, slide controls, language toggle, and print mode', async () => {
+    window.history.pushState({}, '', '/deck?lang=id');
+    render(<App />);
+
+    const mainStage = screen.getByRole('main');
+    expect(within(mainStage).getByRole('heading', { level: 1 })).toHaveTextContent(/Membangun Aplikasi Web/i);
+    expect(screen.getByRole('link', { name: /Unduh PDF/i })).toHaveAttribute(
+      'href',
+      '/Muhammad-Irfan-Setiawan-Portfolio-ID.pdf'
+    );
+
+    // Navigate to Slide 2 via Next button
+    fireEvent.click(screen.getByRole('button', { name: /Slide berikutnya/i }));
+    expect(
+      within(mainStage).getByRole('heading', { level: 2, name: /Siap Berkontribusi dari Hari Pertama/i })
+    ).toBeInTheDocument();
+
+    // Jump to Slide 12 via slide index button
+    fireEvent.click(screen.getByRole('button', { name: 'Slide 12' }));
+    expect(
+      within(mainStage).getByRole('heading', { level: 2, name: /Mari Diskusikan Bagaimana/i })
+    ).toBeInTheDocument();
+
+    // Switch deck language to EN and verify English PDF link
+    fireEvent.click(screen.getByRole('button', { name: 'en' }));
+    expect(
+      within(mainStage).getByRole('heading', { level: 2, name: /Let's Discuss How I Can/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Download PDF/i })).toHaveAttribute(
+      'href',
+      '/Muhammad-Irfan-Setiawan-Portfolio-EN.pdf'
+    );
+
+    // Toggle All Slides view mode
+    fireEvent.click(screen.getByRole('button', { name: /All Slides/i }));
+    expect(mainStage.querySelectorAll('.deck-slide').length).toBe(12);
+  }, 15000);
 });

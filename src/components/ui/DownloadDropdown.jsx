@@ -1,14 +1,18 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileDown, ChevronDown, FileText, Printer } from 'lucide-react';
+import { FileDown, ChevronDown, FileText, Presentation, MonitorPlay } from 'lucide-react';
 import { useLanguage } from '../../hooks/useLanguage';
-import { downloadPortfolioAsPdf } from '../../utils/helpers';
+import { useIsland } from '../../hooks/useIsland';
+import { getPortfolioDeckPdf } from '../../utils/helpers';
 
 export const DownloadDropdown = ({ className = '' }) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { notifyIsland } = useIsland();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
   const triggerRef = useRef(null);
+  const deckPdf = getPortfolioDeckPdf(language);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -36,7 +40,11 @@ export const DownloadDropdown = ({ className = '' }) => {
 
   const handleDownloadPortfolio = () => {
     setIsOpen(false);
-    downloadPortfolioAsPdf('Muhammad-Irfan-Setiawan-Portofolio');
+    notifyIsland(
+      language === 'id'
+        ? 'Mengunduh Portofolio Presentasi (PDF)'
+        : 'Downloading Portfolio Presentation (PDF)'
+    );
   };
 
   return (
@@ -89,14 +97,15 @@ export const DownloadDropdown = ({ className = '' }) => {
 
             <div className="my-1 border-t border-slate-300/60 dark:border-slate-700/70" />
 
-            <button
+            <a
               role="menuitem"
-              type="button"
+              href={deckPdf.href}
+              download={deckPdf.filename}
               onClick={handleDownloadPortfolio}
               className="w-full flex items-start gap-3 p-2.5 min-h-[44px] rounded-xl hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200 shrink-0 mt-0.5">
-                <Printer className="w-4 h-4" aria-hidden="true" />
+              <div className="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5">
+                <Presentation className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="flex-1 min-w-0 text-left">
                 <p className="text-xs font-bold text-slate-900 dark:text-white">
@@ -106,7 +115,28 @@ export const DownloadDropdown = ({ className = '' }) => {
                   {t('nav.portfolioSubtext')}
                 </p>
               </div>
-            </button>
+            </a>
+
+            <div className="my-1 border-t border-slate-300/60 dark:border-slate-700/70" />
+
+            <Link
+              role="menuitem"
+              to={`/deck?lang=${language}`}
+              onClick={() => setIsOpen(false)}
+              className="w-full flex items-start gap-3 p-2.5 min-h-[44px] rounded-xl hover:bg-slate-900/5 dark:hover:bg-white/10 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-200 shrink-0 mt-0.5">
+                <MonitorPlay className="w-4 h-4" aria-hidden="true" />
+              </div>
+              <div className="flex-1 min-w-0 text-left">
+                <p className="text-xs font-bold text-slate-900 dark:text-white">
+                  {t('nav.deckPreviewLabel')}
+                </p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-tight mt-0.5">
+                  {t('nav.deckPreviewSubtext')}
+                </p>
+              </div>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

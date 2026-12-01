@@ -182,21 +182,58 @@
 }
 
 @media screen {
-  .print-only {
+  .print-only,
+  .deck-print-only {
     display: none !important;
   }
 }
 
+@page deck-slide {
+  size: 13.3333in 7.5in;
+  margin: 0;
+}
+
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 12mm 14mm 14mm 14mm;
+  /* Dedicated 16:9 Presentation Deck Print Rules */
+  html.deck-mode,
+  html.deck-mode body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #070B12 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
-  /* Override motion inline opacity/transform so unscrolled sections print visibly. */
-  *,
-  *::before,
-  *::after {
+  html.deck-mode .no-print {
+    display: none !important;
+  }
+
+  html.deck-mode .deck-print-only {
+    display: block !important;
+  }
+
+  html.deck-mode .deck-slide {
+    page: deck-slide;
+    width: 1280px !important;
+    height: 720px !important;
+    margin: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html.deck-mode .deck-slide:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  /* Legacy homepage print fallback (scoped so it never overrides /deck slides) */
+  html:not(.deck-mode) *,
+  html:not(.deck-mode) *::before,
+  html:not(.deck-mode) *::after {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -207,8 +244,8 @@
     backdrop-filter: none !important;
   }
 
-  html,
-  body {
+  html:not(.deck-mode),
+  html:not(.deck-mode) body {
     background: #ffffff !important;
     color: #0f172a !important;
     font-size: 10.5pt !important;
@@ -217,68 +254,68 @@
     print-color-adjust: exact !important;
   }
 
-  header,
-  nav,
-  .no-print,
-  button:not(.print-preserve),
-  input,
-  textarea,
-  [role='tablist'] {
+  html:not(.deck-mode) header,
+  html:not(.deck-mode) nav,
+  html:not(.deck-mode) .no-print,
+  html:not(.deck-mode) button:not(.print-preserve),
+  html:not(.deck-mode) input,
+  html:not(.deck-mode) textarea,
+  html:not(.deck-mode) [role='tablist'] {
     display: none !important;
   }
 
-  .print-only {
+  html:not(.deck-mode) .print-only {
     display: block !important;
   }
 
-  section {
+  html:not(.deck-mode) section {
     padding-top: 1rem !important;
     padding-bottom: 1rem !important;
     break-inside: auto !important;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  html:not(.deck-mode) h1,
+  html:not(.deck-mode) h2,
+  html:not(.deck-mode) h3,
+  html:not(.deck-mode) h4,
+  html:not(.deck-mode) h5,
+  html:not(.deck-mode) h6 {
     break-after: avoid !important;
     page-break-after: avoid !important;
     color: #0f172a !important;
   }
 
-  p,
-  span,
-  li,
-  label,
-  div {
+  html:not(.deck-mode) p,
+  html:not(.deck-mode) span,
+  html:not(.deck-mode) li,
+  html:not(.deck-mode) label,
+  html:not(.deck-mode) div {
     color: #1e293b !important;
   }
 
-  .text-white,
-  .dark\:text-white,
-  .text-slate-900,
-  .dark\:text-slate-100 {
+  html:not(.deck-mode) .text-white,
+  html:not(.deck-mode) .dark\:text-white,
+  html:not(.deck-mode) .text-slate-900,
+  html:not(.deck-mode) .dark\:text-slate-100 {
     color: #0f172a !important;
   }
 
-  .text-slate-600,
-  .text-slate-500,
-  .dark\:text-slate-400 {
+  html:not(.deck-mode) .text-slate-600,
+  html:not(.deck-mode) .text-slate-500,
+  html:not(.deck-mode) .dark\:text-slate-400 {
     color: #475569 !important;
   }
 
-  .text-blue-600,
-  .dark\:text-blue-400,
-  .text-emerald-700,
-  .dark\:text-emerald-400 {
+  html:not(.deck-mode) .text-blue-600,
+  html:not(.deck-mode) .dark\:text-blue-400,
+  html:not(.deck-mode) .text-emerald-700,
+  html:not(.deck-mode) .dark\:text-emerald-400 {
     color: #1d4ed8 !important;
     font-weight: 600 !important;
   }
 
-  .rounded-xl,
-  .rounded-2xl {
+  html:not(.deck-mode) .rounded-xl,
+  html:not(.deck-mode) .rounded-2xl {
     background: #ffffff !important;
     border: 1px solid #cbd5e1 !important;
     break-inside: avoid !important;
@@ -286,19 +323,19 @@
     margin-bottom: 0.75rem !important;
   }
 
-  a {
+  html:not(.deck-mode) a {
     color: #1d4ed8 !important;
     text-decoration: none !important;
   }
 
-  #hero img {
+  html:not(.deck-mode) #hero img {
     max-height: 260px !important;
     object-fit: cover !important;
     border-radius: 0.75rem !important;
   }
 
-  article,
-  .group {
+  html:not(.deck-mode) article,
+  html:not(.deck-mode) .group {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
